@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Micro Lease | Campus Sharing & Rental Platform for Students</title>
+    <meta name="description" content="Micro Lease is a hostel-based item rental and sharing platform. Rent, lend, and borrow chargers, books, calculators, appliances, and lab equipment within your campus hostel blocks.">
+    <meta name="keywords" content="micro lease, hostel sharing, student rental, campus borrow, charger rent, college sharing, campus sustainability">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==========================================
+       HEADER & NAVIGATION
+       ========================================== -->
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo" aria-label="Micro Lease Home">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-repeat"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                <span>Micro Lease</span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#categories" class="nav-link">Categories</a>
+                <a href="#marketplace" class="nav-link">Live Inventory</a>
+                <a href="#dashboard" class="nav-link">Dashboard</a>
+                <a href="#how-it-works" class="nav-link">How it Works</a>
+                <a href="#faq" class="nav-link">FAQs</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <div class="nav-actions-mobile">
+                    <button class="btn btn-secondary trigger-lend-btn">Lend an Item</button>
+                    <button class="btn btn-primary trigger-borrow-btn">Explore Items</button>
+                </div>
+            </nav>
+            
+            <div class="nav-actions">
+                <button class="btn btn-secondary trigger-lend-btn">Lend an Item</button>
+                <a href="#marketplace" class="btn btn-primary">Borrow</a>
+            </div>
+            
+            <button class="burger-menu" id="burger-menu" aria-label="Toggle Menu">
+                <span class="burger-bar"></span>
+                <span class="burger-bar"></span>
+                <span class="burger-bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==========================================
+           HERO SECTION
+           ========================================== -->
+        <section class="hero" id="hero">
+            <div class="container hero-grid">
+                <div class="hero-content reveal">
+                    <div class="hero-tag">
+                        <span class="pulse"></span> Shared by students, for students
+                    </div>
+                    <h1 class="hero-title">
+                        Don't Buy it. <br><span>Micro Lease</span> It.
+                    </h1>
+                    <p class="hero-description">
+                        Instantly rent, lend, and borrow daily necessities like chargers, calculators, books, lab coats, and appliances from your hostel-mates. Safe, convenient, and free.
+                    </p>
+                    
+                    <div class="hero-search">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        <input type="text" id="hero-search-input" class="hero-search-input" placeholder="Search 'Type-C Charger', 'Lab coat', 'Casio Calculator'...">
+                        <button class="btn btn-primary" id="hero-search-btn">Search Campus</button>
+                    </div>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-value" id="stat-students">1.2K+</span>
+                            <span class="stat-label">Campus Students</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="stat-items">450+</span>
+                            <span class="stat-label">Items Shared</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="stat-carbon">1.8 Tons</span>
+                            <span class="stat-label">CO₂ Offset</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-visual reveal reveal-right">
+                    <div class="visual-backdrop"></div>
+                    <div class="visual-card">
+                        <div class="visual-card-header">
+                            <span class="badge badge-success">Available Now</span>
+                            <span class="item-price" style="font-weight: 700; color: var(--primary);">Free / 2 Days</span>
+                        </div>
+                        <div class="visual-card-body">
+                            <div style="height: 200px; background-color: var(--primary-light); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plug-zap" style="color: var(--primary);"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m18 3-4 4h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3l4 4"/><path d="M12 6.5 9 10h4l-3 3.5"/></svg>
+                            </div>
+                            <h3 style="margin-bottom: 0.25rem;">OnePlus 65W Warp Charger</h3>
+                            <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.25rem;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Hostel Block A, Room 302
+                            </p>
+                            <button class="btn btn-primary" style="width: 100%;" onclick="document.getElementById('marketplace').scrollIntoView();">View In Inventory</button>
+                        </div>
+                    </div>
+                    
+                    <div class="floating-badge floating-badge-1">
+                        <div class="badge-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                        <div class="badge-text">
+                            <p>Verified Student</p>
+                            <h4>Raj Patel (Room 408)</h4>
+                        </div>
+                    </div>
+                    
+                    <div class="floating-badge floating-badge-2">
+                        <div class="badge-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.58-1 8.5a7 7 0 0 1-7 9.5z"/><path d="M19 2c-2.26 4.33-5.27 7.14-8 10"/></svg>
+                        </div>
+                        <div class="badge-text">
+                            <p>Campus Impact</p>
+                            <h4>Eco-Friendly Choice</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           CATEGORIES SECTION
+           ========================================== -->
+        <section class="section-padding" id="categories">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="badge badge-primary">What we share</span>
+                    <h2>Popular Rental Categories</h2>
+                    <p>Rent anything you need for a few hours or days. Borrow locally and save your student budget.</p>
+                </div>
+                
+                <div class="categories-grid">
+                    <div class="category-card reveal reveal-delay-1" data-category="electronics">
+                        <div class="category-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-laptop"><rect width="18" height="12" x="3" y="4" rx="2" ry="2"/><line x1="2" x2="22" y1="20" y2="20"/><line x1="5" x2="19" y1="16" y2="16"/></svg>
+                        </div>
+                        <h3>Electronics</h3>
+                        <p>Chargers, extension cords, adaptors, HDMI cables</p>
+                    </div>
+                    
+                    <div class="category-card reveal reveal-delay-2" data-category="books">
+                        <div class="category-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        </div>
+                        <h3>Study & Books</h3>
+                        <p>Reference textbooks, lab notebooks, notes, fiction</p>
+                    </div>
+                    
+                    <div class="category-card reveal reveal-delay-3" data-category="calculators">
+                        <div class="category-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calculator"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+                        </div>
+                        <h3>Calculators</h3>
+                        <p>Scientific & graphic calculators for exams</p>
+                    </div>
+                    
+                    <div class="category-card reveal reveal-delay-1" data-category="outdoors">
+                        <div class="category-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-umbrella"><path d="M22 12a10.06 10.06 0 0 0-20 0Z"/><path d="M12 12v8a2 2 0 0 0 4 0"/></svg>
+                        </div>
+                        <h3>Weather Gear</h3>
+                        <p>Umbrellas, raincoats, windcheaters</p>
+                    </div>
+                    
+                    <div class="category-card reveal reveal-delay-2" data-category="lab">
+                        <div class="category-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flask-conical"><path d="M10 2v7.51L4.39 17.61a1 1 0 0 0 .82 1.39h13.58a1 1 0 0 0 .82-1.39L14 9.51V2Z"/><path d="M8.5 2h7"/><path d="M7 14h10"/></svg>
+                        </div>
+                        <h3>Lab Equipment</h3>
+                        <p>Lab coats, safety goggles, drawing boards, T-squares</p>
+                    </div>
+                    
+                    <div class="category-card reveal reveal-delay-3" data-category="appliances">
+                        <div class="category-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heater"><path d="M11 8c0-3.3 2.7-6 6-6"/><path d="M3 5h10"/><path d="M3 10h10"/><path d="M3 15h18"/><path d="M3 20h18"/><path d="M21 3v18"/><path d="M17 12a4 4 0 0 0 4-4"/><path d="M17 18a4 4 0 0 0 4-4"/></svg>
+                        </div>
+                        <h3>Appliances</h3>
+                        <p>Electric kettles, iron boxes, hair dryers, study lamps</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           LIVE MARKETPLACE PREVIEW
+           ========================================== -->
+        <section class="section-padding marketplace" id="marketplace">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="badge badge-success">Live Catalog</span>
+                    <h2>Borrow Near You</h2>
+                    <p>Check out items currently available in different hostel blocks on campus. Send an instant request to borrow.</p>
+                </div>
+                
+                <div class="marketplace-filter-wrapper reveal">
+                    <!-- Hostel Block Tabs -->
+                    <div class="hostel-tabs" id="hostel-tabs">
+                        <button class="tab-btn active" data-hostel="all">All Blocks</button>
+                        <button class="tab-btn" data-hostel="block-a">Hostel Block A</button>
+                        <button class="tab-btn" data-hostel="block-b">Hostel Block B</button>
+                        <button class="tab-btn" data-hostel="block-c">Hostel Block C</button>
+                        <button class="tab-btn" data-hostel="girls-hostel">Girls Hostel</button>
+                    </div>
+                    
+                    <!-- Search and Sub-filters -->
+                    <div class="inventory-filters">
+                        <div class="search-filter-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            <input type="text" id="inventory-search" placeholder="Filter current block items...">
+                        </div>
+                        
+                        <div class="category-tags" id="category-tags">
+                            <button class="tag-btn active" data-filter="all">All Items</button>
+                            <button class="tag-btn" data-filter="electronics">Electronics</button>
+                            <button class="tag-btn" data-filter="books">Study & Books</button>
+                            <button class="tag-btn" data-filter="calculators">Calculators</button>
+                            <button class="tag-btn" data-filter="outdoors">Weather</button>
+                            <button class="tag-btn" data-filter="lab">Lab Gear</button>
+                            <button class="tag-btn" data-filter="appliances">Appliances</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Inventory Grid -->
+                <div class="inventory-grid reveal" id="inventory-grid">
+                    <!-- Dynamically injected via script.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           STUDENT DASHBOARD SECTION
+           ========================================== -->
+        <section class="section-padding dashboard-section" id="dashboard">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="badge badge-primary">My Account</span>
+                    <h2>Student Dashboard</h2>
+                    <p>Track your active borrows, items you're lending, and manage lease payments in one place.</p>
+                </div>
+
+                <div class="dashboard-grid reveal" style="display: grid; grid-template-columns: 0.8fr 2.2fr; gap: 2rem; align-items: start;">
+                    <!-- Dashboard Sidebar/Stats -->
+                    <div class="dashboard-sidebar" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div class="dashboard-card user-profile-card" style="background-color: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; display: flex; flex-direction: column; align-items: center; text-align: center;">
+                            <div class="user-avatar-large" style="width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; font-family: var(--font-heading);">ME</div>
+                            <div class="user-profile-details">
+                                <h3 style="font-size: 1.15rem; margin-bottom: 0.25rem;">You (Verified Student)</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.75rem;">Hostel Block A, Room 402</p>
+                                <span class="badge badge-success">Trust Score: 98%</span>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card stats-summary-card" style="background-color: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                            <div class="dashboard-stat-row" style="display: flex; gap: 1rem; align-items: center;">
+                                <div class="stat-icon" style="background-color: var(--primary-light); color: var(--primary); width: 36px; height: 36px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wallet"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><path d="M22 14a2 2 0 1 1-4 0v-4"/></svg>
+                                </div>
+                                <div style="display: flex; flex-direction: column;">
+                                    <h4 style="font-size: 0.8rem; color: var(--text-light); font-weight: 500;">Total Saved</h4>
+                                    <p id="dashboard-total-saved" style="font-size: 1.25rem; font-weight: 700; color: var(--text-dark);">$85.00</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-stat-row" style="display: flex; gap: 1rem; align-items: center;">
+                                <div class="stat-icon" style="background-color: var(--primary-light); color: var(--primary); width: 36px; height: 36px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-repeat"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                                </div>
+                                <div style="display: flex; flex-direction: column;">
+                                    <h4 style="font-size: 0.8rem; color: var(--text-light); font-weight: 500;">Active Borrows</h4>
+                                    <p id="dashboard-active-borrows" style="font-size: 1.25rem; font-weight: 700; color: var(--text-dark);">2 Items</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-stat-row" style="display: flex; gap: 1rem; align-items: center;">
+                                <div class="stat-icon" style="background-color: var(--accent-light); color: var(--accent); width: 36px; height: 36px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.58-1 8.5a7 7 0 0 1-7 9.5z"/><path d="M19 2c-2.26 4.33-5.27 7.14-8 10"/></svg>
+                                </div>
+                                <div style="display: flex; flex-direction: column;">
+                                    <h4 style="font-size: 0.8rem; color: var(--text-light); font-weight: 500;">Eco-Points</h4>
+                                    <p id="dashboard-eco-points" style="font-size: 1.25rem; font-weight: 700; color: var(--text-dark);">120 pts</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Main Content Panel -->
+                    <div class="dashboard-main" style="background-color: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem;">
+                        <div class="dashboard-tabs" style="display: flex; gap: 1rem; border-bottom: 2px solid var(--border); margin-bottom: 1.5rem;">
+                            <button class="dash-tab-btn active" data-dash-tab="borrowed" style="padding: 0.75rem 1.5rem; font-weight: 700; color: var(--text-dark); border-bottom: 3px solid var(--primary); transition: var(--transition-fast); border-top: none; border-left: none; border-right: none;">Borrowed Items</button>
+                            <button class="dash-tab-btn" data-dash-tab="lent" style="padding: 0.75rem 1.5rem; font-weight: 700; color: var(--text-light); border-bottom: 3px solid transparent; transition: var(--transition-fast); border-top: none; border-left: none; border-right: none;">Items You Lend</button>
+                        </div>
+
+                        <div class="dashboard-panel active" id="panel-borrowed">
+                            <div class="table-container" style="overflow-x: auto;">
+                                <table class="dashboard-table" style="width: 100%; border-collapse: collapse; text-align: left;">
+                                    <thead>
+                                        <tr style="background-color: var(--bg-main); border-bottom: 1px solid var(--border);">
+                                            <th style="padding: 1rem; font-weight: 700; color: var(--text-dark); font-size: 0.9rem;">Item Name</th>
+                                            <th style="padding: 1rem; font-weight: 700; color: var(--text-dark); font-size: 0.9rem;">Lender</th>
+                                            <th style="padding: 1rem; font-weight: 700; color: var(--text-dark); font-size: 0.9rem;">Return Date</th>
+                                            <th style="padding: 1rem; font-weight: 700; color: var(--text-dark); font-size: 0.9rem;">Lease Status</th>
+                                            <th style="padding: 1rem; font-weight: 700; color: var(--text-dark); font-size: 0.9rem;">Payment Status</th>
+                                            <th style="padding: 1rem; font-weight: 700; color: var(--text-dark); font-size: 0.9rem;">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="borrowed-items-list">
+                                        <!-- Dynamically generated via script.js -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-panel" id="panel-lent" style="display: none;">
+                            <div class="table-container" style="overflow-x: auto;">
+                                <table class="dashboard-table" style="width: 100%; border-collapse: collapse; text-align: left;">
+                                    <thead>
+                                        <tr style="background-color: var(--bg-main); border-bottom: 1px solid var(--border);">
+                                            <th style="padding: 1rem; font-weight: 700; color: var(--text-dark); font-size: 0.9rem;">Item Name</th>
+                                            <th style="padding: 1rem; font-weight: 700; color: var(--text-dark); font-size: 0.9rem;">Borrower</th>
+                                            <th style="padding: 1rem; font-weight: 700; color: var(--text-dark); font-size: 0.9rem;">Duration</th>
+                                            <th style="padding: 1rem; font-weight: 700; color: var(--text-dark); font-size: 0.9rem;">Lease Status</th>
+                                            <th style="padding: 1rem; font-weight: 700; color: var(--text-dark); font-size: 0.9rem;">Earnings</th>
+                                            <th style="padding: 1rem; font-weight: 700; color: var(--text-dark); font-size: 0.9rem;">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="lent-items-list">
+                                        <!-- Dynamically generated via script.js -->
+                                        <tr>
+                                            <td colspan="6" class="text-center" style="padding: 2.5rem 1rem; color: var(--text-light); text-align: center;">
+                                                You aren't lending any items currently. Click "Lend an Item" above to list one!
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           HOW IT WORKS SECTION
+           ========================================== -->
+        <section class="section-padding" id="how-it-works">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="badge badge-primary">Process</span>
+                    <h2>Simple & Secure Sharing</h2>
+                    <p>Whether you're studying for an exam, caught in the rain, or sharing your unused gadgets—here's how it works.</p>
+                </div>
+                
+                <div class="how-it-works-toggle reveal">
+                    <div class="toggle-container">
+                        <button class="toggle-btn toggle-btn-borrower active" id="toggle-borrower">Borrowing Items</button>
+                        <button class="toggle-btn toggle-btn-lender" id="toggle-lender">Lending Items</button>
+                        <span class="toggle-slide-bg"></span>
+                    </div>
+                </div>
+                
+                <div class="timeline-wrapper reveal">
+                    <div class="timeline" id="timeline-container">
+                        <!-- Timelines will be swapped dynamically by Javascript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           FEATURES / BENEFITS DETAIL SECTION
+           ========================================== -->
+        <section class="section-padding features" id="features">
+            <div class="container features-grid">
+                <div class="features-list reveal">
+                    <div class="hero-tag">
+                        Why Choose Micro Lease?
+                    </div>
+                    <h2 style="font-size: 2.25rem; margin-bottom: 1.5rem;">Designed For Close-Knit Campus Living</h2>
+                    <p style="margin-bottom: 2rem; font-size: 1.05rem;">We leverage the trust of campus residency to make renting and borrowing items absolute friction-free, building campus connections along the way.</p>
+                    
+                    <div class="feature-list-item">
+                        <div class="feature-list-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 11 2 2 4-4"/></svg>
+                        </div>
+                        <div class="feature-list-info">
+                            <h3>Verified Campus Profile</h3>
+                            <p>Access is restricted strictly to students with official university email domains. Lenders and borrowers are fully identifiable by room number and hostel block.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-list-item">
+                        <div class="feature-list-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wallet"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><path d="M22 14a2 2 0 1 1-4 0v-4"/></svg>
+                        </div>
+                        <div class="feature-list-info">
+                            <h3>Zero Cost Sharing</h3>
+                            <p>Lend your items for free to help fellow hostelites, or rent out high-demand appliances (like coolers or iron boxes) for micro-fees to earn side income.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="features-visual">
+                    <div class="feature-box reveal reveal-delay-1">
+                        <div class="step-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        </div>
+                        <h3>Immediate Pickup</h3>
+                        <p>No shipping, no logistics. Just walk down two floors or head over to the next block to pick up the item.</p>
+                    </div>
+                    
+                    <div class="feature-box feature-box-offset reveal reveal-delay-2">
+                        <div class="step-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-refresh-cw"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                        </div>
+                        <h3>Circular Economy</h3>
+                        <p>Reduce campus waste by maximizing item usage. Let's make hostels sustainable and carbon-friendly together.</p>
+                    </div>
+                    
+                    <div class="feature-box reveal reveal-delay-1">
+                        <div class="step-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
+                        </div>
+                        <h3>Custom Durations</h3>
+                        <p>Borrow a charger for 2 hours, a calculator for an afternoon exam, or an electric kettle for the winter semester.</p>
+                    </div>
+                    
+                    <div class="feature-box feature-box-offset reveal reveal-delay-2">
+                        <div class="step-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users-round"><path d="M18 21a6 6 0 0 0-12 0"/><circle cx="12" cy="10" r="4"/><path d="M22 21a5.07 5.07 0 0 0-4.3-3"/><circle cx="17" cy="8.5" r="2.5"/><path d="M2 21a5.07 5.07 0 0 1 4.3-3"/><circle cx="7" cy="8.5" r="2.5"/></svg>
+                        </div>
+                        <h3>Hostel Community</h3>
+                        <p>Meet other students outside your classroom. Build friendships over simple shares and rentals.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           TESTIMONIALS SECTION
+           ========================================== -->
+        <section class="section-padding" id="testimonials">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="badge badge-primary">Reviews</span>
+                    <h2>Campus Stories</h2>
+                    <p>Read how Micro Lease is saving money and creating community for hostel students across campus.</p>
+                </div>
+                
+                <div class="testimonials-grid">
+                    <div class="testimonial-card reveal reveal-delay-1">
+                        <p class="testimonial-text">"I forgot my laptop charger at home right before finals week. I searched on Micro Lease, found a compatible charger in the next block, and borrowed it within 10 minutes. Saved my grades!"</p>
+                        <div class="testimonial-user">
+                            <div class="owner-avatar">A</div>
+                            <div class="user-info">
+                                <h4>Aman Sharma</h4>
+                                <p>Hostel Block A, B.Tech CSE</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card reveal reveal-delay-2">
+                        <p class="testimonial-text">"I bought a steam iron that was just sitting in my drawer. Now, I rent it out on Micro Lease. I get some pocket money, and it feels great to help out juniors who need it for interviews."</p>
+                        <div class="testimonial-user">
+                            <div class="owner-avatar">P</div>
+                            <div class="user-info">
+                                <h4>Priya Nair</h4>
+                                <p>Girls Hostel Block D, MBA</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card reveal reveal-delay-3">
+                        <p class="testimonial-text">"For our physics lab exam, we needed custom T-squares and drawing boards. Instead of spending $20 on something we'd use once, we borrowed them from seniors via Micro Lease. Highly recommend!"</p>
+                        <div class="testimonial-user">
+                            <div class="owner-avatar">K</div>
+                            <div class="user-info">
+                                <h4>Karthik S.</h4>
+                                <p>Hostel Block C, B.Arch</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           FAQ SECTION
+           ========================================== -->
+        <section class="section-padding faq" id="faq">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="badge badge-primary">Help Center</span>
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Find answers to common questions about sharing, safety, listing, and returning items.</p>
+                </div>
+                
+                <div class="faq-wrapper reveal">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Is Micro Lease free to use?</span>
+                            <span class="faq-icon-wrapper">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"/></svg>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Yes! Platform access is completely free. Students can lend items out of goodwill for free, or optionally set a small deposit/micro-lease fee for high-value items (like coolers or iron boxes) to cover utility costs.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>How is safety and accountability handled?</span>
+                            <span class="faq-icon-wrapper">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"/></svg>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Every user must verify their account using their official campus student email. When requesting to borrow an item, your name, hostel block, room number, and phone number are shared with the lender. You also upload your student ID details when initiating a request.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>What happens if an item gets damaged or lost?</span>
+                            <span class="faq-icon-wrapper">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"/></svg>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                We encourage students to inspect items together during hand-off. In the rare case of damage, borrowers are expected to repair or replace the item. Unresolved disputes lead to immediate account suspension and reporting to the hostel warden/admin.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Who can list items on the platform?</span>
+                            <span class="faq-icon-wrapper">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"/></svg>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Any current resident student verified with the active university domain can list items. Simply click the "Lend an Item" button, fill in the details (title, description, duration, rules), and upload a photo to list it in the inventory.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           CONTACT & FEEDBACK SECTION
+           ========================================== -->
+        <section class="section-padding" id="contact">
+            <div class="container contact-grid">
+                <div class="contact-info reveal">
+                    <h3>Get In Touch</h3>
+                    <p>Have questions about setting up Micro Lease for your university campus? Or want to give us feedback on features? Send us a message.</p>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-card">
+                            <div class="contact-card-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            </div>
+                            <div class="contact-card-details">
+                                <h4>Support Email</h4>
+                                <p>support@microlease.college</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <div class="contact-card-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building-2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+                            </div>
+                            <div class="contact-card-details">
+                                <h4>HQ Location</h4>
+                                <p>Hostel Block B, Room 224, Campus Campus</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form-container reveal reveal-right">
+                    <form id="contact-form" novalidate>
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label for="contact-name" class="form-label">Full Name</label>
+                                <input type="text" id="contact-name" class="form-control" required placeholder="Aman Sharma">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email" class="form-label">Student Email</label>
+                                <input type="email" id="contact-email" class="form-control" required placeholder="aman@university.edu">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-role" class="form-label">Your Interest</label>
+                            <select id="contact-role" class="form-control">
+                                <option value="borrower">I want to borrow items</option>
+                                <option value="lender">I want to lend items</option>
+                                <option value="partner">Set up at my College</option>
+                                <option value="other">Other Inquiry</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-message" class="form-label">Message</label>
+                            <textarea id="contact-message" class="form-control" required placeholder="Hi, I'd like to ask about..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary form-submit-btn" id="contact-submit-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================
+       FOOTER
+       ========================================== -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-repeat"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                    <span>Micro Lease</span>
+                </a>
+                <p class="footer-description">
+                    Empowering university students to build sustainable, high-trust sharing economies directly inside campus hostels.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-btn" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-twitter"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+                    <a href="#" class="social-btn" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+                    <a href="#" class="social-btn" aria-label="GitHub"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+                </div>
+            </div>
+            
+            <div class="footer-links-col">
+                <h3 class="footer-title">Platform</h3>
+                <ul class="footer-links">
+                    <li><a href="#marketplace" class="footer-link-item">Borrow Items</a></li>
+                    <li><a href="#" class="footer-link-item trigger-lend-btn">Lend an Item</a></li>
+                    <li><a href="#categories" class="footer-link-item">Categories</a></li>
+                    <li><a href="#how-it-works" class="footer-link-item">How it Works</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links-col">
+                <h3 class="footer-title">Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#faq" class="footer-link-item">FAQs</a></li>
+                    <li><a href="#contact" class="footer-link-item">Contact Us</a></li>
+                    <li><a href="#" class="footer-link-item">Safety Rules</a></li>
+                    <li><a href="#" class="footer-link-item">Dispute Resolution</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-newsletter">
+                <h3 class="footer-title">Stay Updated</h3>
+                <p>Get notified when Micro Lease expands or hosts campus sharing events.</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" class="newsletter-input" required placeholder="Enter student email...">
+                    <button type="submit" class="newsletter-btn">Join</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Micro Lease. Built for campus hostels. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+       MODALS & DIALOGS
+       ========================================== -->
+    
+    <!-- Borrow Request Modal -->
+    <div class="modal" id="borrow-modal">
+        <div class="modal-overlay" id="borrow-modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Request to Borrow</h3>
+                <button class="modal-close-btn" id="borrow-close-btn" aria-label="Close modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-item-preview">
+                    <img id="modal-item-img" src="" alt="Item Image" class="modal-item-img">
+                    <div class="modal-item-details">
+                        <h4 id="modal-item-title">Type-C Charger</h4>
+                        <p id="modal-item-cost">Free / 1 Day</p>
+                    </div>
+                </div>
+                
+                <form id="borrow-form">
+                    <div class="form-group">
+                        <label for="borrow-duration" class="form-label">Rental Duration</label>
+                        <select id="borrow-duration" class="form-control">
+                            <option value="few-hours">A few hours (Same day return)</option>
+                            <option value="1-day">1 Day</option>
+                            <option value="2-days" selected>2 Days</option>
+                            <option value="3-days">3 Days</option>
+                            <option value="1-week">1 Week</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="borrower-hostel" class="form-label">Your Hostel Block & Room Number</label>
+                        <input type="text" id="borrower-hostel" class="form-control" required placeholder="Block A, Room 402">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="borrow-purpose" class="form-label">Message to Lender (Optional)</label>
+                        <textarea id="borrow-purpose" class="form-control" placeholder="Hi, I need this for my mid-term prep tonight..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lend Item Modal -->
+    <div class="modal" id="lend-modal">
+        <div class="modal-overlay" id="lend-modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>List an Item to Lend</h3>
+                <button class="modal-close-btn" id="lend-close-btn" aria-label="Close modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="lend-form">
+                    <div class="form-group">
+                        <label for="lend-title" class="form-label">Item Title</label>
+                        <input type="text" id="lend-title" class="form-control" required placeholder="e.g. Casio fx-991EX Calculator">
+                    </div>
+                    
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="lend-category" class="form-label">Category</label>
+                            <select id="lend-category" class="form-control">
+                                <option value="electronics">Electronics</option>
+                                <option value="books">Study & Books</option>
+                                <option value="calculators">Calculators</option>
+                                <option value="outdoors">Weather</option>
+                                <option value="lab">Lab Gear</option>
+                                <option value="appliances">Appliances</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="lend-hostel" class="form-label">Hostel & Room</label>
+                            <input type="text" id="lend-hostel" class="form-control" required placeholder="Block B, Room 204">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="lend-duration" class="form-label">Max Duration</label>
+                            <input type="text" id="lend-duration" class="form-control" required placeholder="e.g. 2 Days">
+                        </div>
+                        <div class="form-group">
+                            <label for="lend-cost" class="form-label">Cost (or Free)</label>
+                            <input type="text" id="lend-cost" class="form-control" required placeholder="e.g. Free">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lend-image" class="form-label">Item Image URL (Optional)</label>
+                        <input type="url" id="lend-image" class="form-control" placeholder="https://images.unsplash.com/...">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">List Item</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment / Checkout Modal -->
+    <div class="modal" id="payment-modal">
+        <div class="modal-overlay" id="payment-modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Process Lease Payment</h3>
+                <button class="modal-close-btn" id="payment-close-btn" aria-label="Close modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-item-preview" style="background-color: var(--primary-light); display: flex; gap: 1rem; padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; align-items: center;">
+                    <img id="payment-item-img" src="" alt="Item Image" class="modal-item-img" style="width: 60px; height: 60px; border-radius: var(--radius-sm); object-fit: cover;">
+                    <div class="modal-item-details">
+                        <h4 id="payment-item-title">Item Name</h4>
+                        <p id="payment-item-fee" style="font-weight: 700; color: var(--primary);">$2.00 Total</p>
+                    </div>
+                </div>
+                
+                <form id="payment-form">
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label class="form-label" style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem;">Select Payment Method</label>
+                        <div class="payment-methods-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 1rem;">
+                            <div class="payment-method-option active" style="border: 2px solid var(--primary); border-radius: var(--radius-sm); padding: 0.5rem; text-align: center; cursor: pointer; background-color: var(--primary-light);">
+                                <span style="font-size: 0.75rem; font-weight: 600; color: var(--primary);">Campus Pay</span>
+                            </div>
+                            <div class="payment-method-option" style="border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.5rem; text-align: center; cursor: pointer; color: var(--text-light);">
+                                <span style="font-size: 0.75rem; font-weight: 600;">UPI / Net</span>
+                            </div>
+                            <div class="payment-method-option" style="border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.5rem; text-align: center; cursor: pointer; color: var(--text-light);">
+                                <span style="font-size: 0.75rem; font-weight: 600;">Card</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label for="payment-card-number" class="form-label" style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem;">Campus Roll No. / ID Card Pin</label>
+                        <input type="text" id="payment-card-number" class="form-control" required placeholder="e.g. 2026CSE1084" value="2026CSE1084" style="width: 100%; padding: 0.75rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--border); background-color: var(--bg-main);">
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label for="payment-passcode" class="form-label" style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem;">Security PIN</label>
+                        <input type="password" id="payment-passcode" class="form-control" required placeholder="••••" value="1234" style="width: 100%; padding: 0.75rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--border); background-color: var(--bg-main);">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;" id="payment-submit-btn">Pay & Confirm Lease</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="success-modal">
+        <div class="modal-overlay" id="success-modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-body text-center" style="padding: 2.5rem 2rem;">
+                <div class="modal-success-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <h3 id="success-modal-title" style="margin-bottom: 0.75rem;">Request Sent!</h3>
+                <p id="success-modal-desc" style="margin-bottom: 2rem;">Your borrow request has been forwarded to Aman. They will contact you shortly.</p>
+                <button class="btn btn-primary" style="width: 100%;" id="success-close-btn">Awesome</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        </span>
+        <span class="toast-text" id="toast-text">Message sent successfully!</span>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
